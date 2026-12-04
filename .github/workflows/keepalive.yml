@@ -1,0 +1,17 @@
+name: Keep demo awake
+
+# Render free instances sleep after ~15 minutes without traffic.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping live demo
+        run: curl -fsS -o /dev/null -m 120 https://cvmanager-ousk.onrender.com/ || echo "Demo did not respond in time"
